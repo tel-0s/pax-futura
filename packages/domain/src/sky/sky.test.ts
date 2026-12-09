@@ -107,9 +107,9 @@ describe("positionsAt", () => {
   });
 
   it("computes ten thousand dates of the full roster quickly", () => {
-    const t0 = performance.now();
+    const t0 = Date.now();
     for (let i = 0; i < 10_000; i++) positionsAt(new Date(Date.UTC(1492, 0, 1) + i * 86_400_000 * 36).toISOString());
-    expect(performance.now() - t0).toBeLessThan(2_000);
+    expect(Date.now() - t0).toBeLessThan(2_000);
   });
 });
 
