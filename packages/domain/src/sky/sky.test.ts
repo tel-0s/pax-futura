@@ -10,6 +10,7 @@ import {
   synodicPeriodDays,
   type PlanetId,
 } from "./positions.ts";
+import { TABLE_2B } from "./elements.ts";
 
 const ARCSEC = 1 / 3600;
 const wrap180 = (deg: number) => ((((deg + 180) % 360) + 360) % 360) - 180;
@@ -90,6 +91,20 @@ describe("planetPosition against JPL Horizons (DE441)", () => {
     expect(p.grade).toBe("jpl-approx-table-2");
     expect(p.inFitRange).toBe(true);
     expect(planetPosition("mars", julianDateFromIso("3500-01-01")).inFitRange).toBe(false);
+  });
+});
+
+describe("Table 2b, as JPL publishes it", () => {
+  // The Horizons pins can't see every term: one of Saturn's 0.13° terms with its
+  // sign flipped stays inside JPL's own stated error at the four pinned dates.
+  // So the correction terms are pinned literally, as typed from JPL's page.
+  it("carries JPL's b, c, s, f for Jupiter through Neptune, and nothing for the inner planets", () => {
+    expect(TABLE_2B).toEqual({
+      jupiter: { b: -0.00012452, c: 0.0606406, s: -0.35635438, f: 38.35125 },
+      saturn: { b: 0.00025899, c: -0.13434469, s: 0.87320147, f: 38.35125 },
+      uranus: { b: 0.00058331, c: -0.97731848, s: 0.17689245, f: 7.67025 },
+      neptune: { b: -0.00041348, c: 0.68346318, s: -0.10162547, f: 7.67025 },
+    });
   });
 });
 
